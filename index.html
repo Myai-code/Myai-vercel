@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyAI</title>
+<style>
+body { font-family: Arial; background:#0f172a; color:white; }
+#chat { height:80vh; overflow:auto; }
+.user { text-align:right; color:#38bdf8; }
+.bot { text-align:left; }
+</style>
+</head>
+<body>
+
+<h2>MyAI</h2>
+<div id="chat"></div>
+
+<input id="input" placeholder="Ask anything..." />
+<button onclick="send()">Send</button>
+
+<script>
+async function send(){
+    let input = document.getElementById("input");
+    let chat = document.getElementById("chat");
+
+    let text = input.value;
+
+    chat.innerHTML += `<div class='user'>${text}</div>`;
+    input.value = "";
+
+    let res = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({message:text})
+    });
+
+    let data = await res.json();
+    chat.innerHTML += `<div class='bot'>${data.reply}</div>`;
+}
+</script>
+
+</body>
+</html>
